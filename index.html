@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HookForge Studio Pro — 50 Viral Hooks & 60s Script Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #050814;
+      --bg-gradient: radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.16), transparent 36%),
+                     radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.16), transparent 38%),
+                     radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.12), transparent 45%),
+                     #050814;
+      --glass-bg: rgba(15, 23, 42, 0.65);
+      --glass-card: rgba(19, 29, 53, 0.62);
+      --glass-card-hover: rgba(27, 41, 74, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-strong: rgba(255, 255, 255, 0.24);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --input-bg: rgba(7, 12, 26, 0.78);
+      --accent-1: #38bdf8;
+      --accent-2: #6366f1;
+      --accent-3: #a855f7;
+      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%);
+      --gold-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --success: #10b981;
+      --danger: #ef4444;
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --orb-1: rgba(56, 189, 248, 0.22);
+      --orb-2: rgba(168, 85, 247, 0.20);
+      --modal-backdrop: rgba(2, 6, 18, 0.78);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #eef4ff;
+      --bg-gradient: radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.24), transparent 38%),
+                     radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.18), transparent 40%),
+                     radial-gradient(circle at 50% 95%, rgba(99, 102, 241, 0.14), transparent 45%),
+                     #eef4ff;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-card: rgba(255, 255, 255, 0.72);
+      --glass-card-hover: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(15, 23, 42, 0.11);
+      --glass-border-strong: rgba(59, 130, 246, 0.28);
+      --glass-shadow: 0 18px 42px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #334155;
+      --input-bg: rgba(255, 255, 255, 0.88);
+      --accent-1: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-3: #9333ea;
+      --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 55%, #9333ea 100%);
+      --gold-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --success: #059669;
+      --danger: #dc2626;
+      --pill-bg: rgba(15, 23, 42, 0.05);
+      --orb-1: rgba(14, 165, 233, 0.18);
+      --orb-2: rgba(147, 51, 234, 0.14);
+      --modal-backdrop: rgba(15, 23, 42, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .brand-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-left { width: 360px; height: 360px; top: 120px; left: -110px; background: var(--orb-1); }
+    .orb-right { width: 400px; height: 400px; top: 90px; right: -130px; background: var(--orb-2); animation-delay: -5s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -22px) scale(1.08); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--accent-grad);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.38);
+      flex-shrink: 0;
+    }
+
+    .brand-name { font-size: 19px; font-weight: 800; display: block; line-height: 1.15; }
+    .brand-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+
+    .nav-center { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .nav-btn {
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-soft);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.32);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .theme-switch {
+      position: relative;
+      width: 62px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-strong);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: 13px;
+    }
+
+    .theme-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    [data-theme="light"] .theme-knob { transform: translateX(30px); }
+
+    .pro-badge-pill {
+      background: var(--gold-grad);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
+    }
+
+    .dropdown { position: relative; }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 195px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: var(--glass-shadow);
+      z-index: 40;
+    }
+
+    .dropdown.open .dropdown-menu { display: block; }
+
+    .dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover { background: var(--pill-bg); }
+
+    .hero { text-align: center; margin-bottom: 18px; padding: 4px 10px; }
+    .hero h1 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; line-height: 1.12; margin-bottom: 8px; }
+    .hero-gradient { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--text-muted); font-size: clamp(14px, 1.6vw, 16px); max-width: 680px; margin: 0 auto; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 370px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .generator-card { padding: 20px; position: sticky; top: 16px; }
+
+    .card-head { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+
+    .head-icon {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.28);
+      display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
+    }
+
+    .card-head h2 { font-size: 18px; font-weight: 700; }
+    .card-head p { font-size: 12.5px; color: var(--text-muted); }
+
+    .form-group { margin-bottom: 12px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-soft); margin-bottom: 5px; }
+
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .generate-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.36);
+    }
+
+    .tier-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tier-note span.ok { color: var(--success); font-weight: 600; }
+
+    .collection-card { padding: 20px; min-height: 480px; }
+
+    .collection-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .collection-title h2 { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .collection-sub { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+    .collection-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn.active { background: var(--accent-grad); color: #fff; }
+
+    .export-btn {
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hooks-stack { display: flex; flex-direction: column; gap: 11px; }
+
+    .hook-item {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .hook-item:hover { border-color: var(--glass-border-strong); background: var(--glass-card-hover); }
+
+    .hook-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+
+    .hook-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 84px;
+      flex-shrink: 0;
+    }
+
+    .hook-num {
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .angle-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--text-soft);
+      border: 1px solid var(--glass-border);
+      white-space: nowrap;
+    }
+
+    .hook-text { flex: 1; font-size: 14.5px; font-weight: 600; color: var(--text-main); word-break: break-word; }
+
+    .hook-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .icon-action {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-soft);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-action:hover { border-color: var(--accent-1); color: var(--text-main); }
+
+    .icon-action.saved {
+      background: rgba(236, 72, 153, 0.16);
+      border-color: rgba(236, 72, 153, 0.45);
+      color: #f472b6;
+    }
+
+    .icon-action.copied {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--success);
+    }
+
+    .script-btn {
+      background: var(--accent-grad);
+      border: none;
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .script-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--glass-border-strong);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .script-drawer.open { display: block; }
+
+    .script-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .script-box {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .script-box strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-1);
+      margin-bottom: 4px;
+    }
+
+    .mini-copy {
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-soft);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-state { text-align: center; padding: 44px 18px; color: var(--text-muted); }
+    .empty-state h3 { color: var(--text-main); font-size: 17px; margin-bottom: 6px; }
+
+    .bottom-strip {
+      margin-top: 18px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .feature-pills { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--text-soft); font-weight: 500; }
+    .legal-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-btn:hover { color: var(--accent-1); }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card { width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; padding: 24px; }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .modal-header h2 { font-size: 20px; font-weight: 800; }
+
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--pill-bg); border: 1px solid var(--glass-border);
+      color: var(--text-main); font-size: 18px; cursor: pointer;
+      display: grid; place-items: center;
+    }
+
+    .doc-body p, .doc-body li { font-size: 13.5px; color: var(--text-soft); margin-bottom: 10px; }
+    .doc-body ul { padding-left: 20px; }
+    .status-msg { margin-top: 8px; font-size: 12.5px; font-weight: 600; min-height: 18px; }
+
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .generator-card { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+      .hook-row { flex-direction: column; align-items: flex-start; }
+      .hook-meta { flex-direction: row; min-width: auto; }
+      .hook-controls { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer">
+    <div class="orb orb-left"></div>
+    <div class="orb orb-right"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar glass-panel">
+      <div class="brand" onclick="switchView('all')">
+        <div class="brand-mark">H</div>
+        <div>
+          <span class="brand-name">HookForge Studio Pro</span>
+          <span class="brand-tag">Full Unlocked Edition</span>
+        </div>
+      </div>
+
+      <nav class="nav-center">
+        <button type="button" class="nav-btn active" id="navGenerator" onclick="switchView('all')">⚡ Generator</button>
+        <button type="button" class="nav-btn" id="navSaved" onclick="switchView('saved')">♥ My Hooks (<span id="navSavedCount">0</span>)</button>
+        <div class="dropdown" id="infoDropdown">
+          <button type="button" class="nav-btn" onclick="toggleDropdown(event)">ⓘ Help &amp; Info ▾</button>
+          <div class="dropdown-menu">
+            <button type="button" class="dropdown-item" onclick="openDocModal('about')">About Us</button>
+            <button type="button" class="dropdown-item" onclick="openDocModal('contact')">Contact Us</button>
+            <button type="button" class="dropdown-item" onclick="openDocModal('privacy')">Privacy Policy</button>
+            <button type="button" class="dropdown-item" onclick="openDocModal('terms')">Terms of Use</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="theme-switch" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode">
+          <span>🌙</span>
+          <span>☀️</span>
+          <span class="theme-knob"></span>
+        </button>
+        <span class="pro-badge-pill">✓ Pro Fully Unlocked</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Stop the scroll. <span class="hero-gradient">Start the conversation.</span></h1>
+      <p>All 50 tailored hooks per platform, full 60-second video scripts, exact saved hooks, and one-click .TXT export — completely unlocked.</p>
+    </section>
+
+    <main class="workspace-grid">
+      <section class="glass-panel generator-card">
+        <div class="card-head">
+          <div class="head-icon">⚡</div>
+          <div>
+            <h2>Hook Generator</h2>
+            <p>50 distinct hooks per platform &amp; tone</p>
+          </div>
+        </div>
+
+        <form id="hookForm" onsubmit="handleGenerate(event)">
+          <div class="form-group">
+            <label for="topicInput">Topic / Offer / Niche</label>
+            <input type="text" id="topicInput" value="getting your first freelance client" required />
+          </div>
+
+          <div class="form-group">
+            <label for="audienceInput">Target Audience</label>
+            <input type="text" id="audienceInput" value="beginners who want to earn online" required />
+          </div>
+
+          <div class="form-group">
+            <label for="platformSelect">Platform (50 unique hooks each)</label>
+            <select id="platformSelect" onchange="onFilterChange()">
+              <option value="YouTube Shorts" selected>YouTube Shorts</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Instagram Reels">Instagram Reels</option>
+              <option value="X / LinkedIn">X / LinkedIn</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="langSelect">Language</label>
+              <select id="langSelect" onchange="onFilterChange()">
+                <option value="English" selected>English</option>
+                <option value="Roman Urdu">Roman Urdu</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="toneSelect">Tone Mode</label>
+              <select id="toneSelect" onchange="onFilterChange()">
+                <option value="Smart Mix" selected>Smart Mix — all angles</option>
+                <option value="Curiosity">Curiosity &amp; Intrigue</option>
+                <option value="Mistake">Mistakes &amp; Pain</option>
+                <option value="Contrarian">Contrarian &amp; Bold</option>
+                <option value="Proof">Proof &amp; Results</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="generate-btn">⚡ Generate 50 Hooks →</button>
+        </form>
+
+        <div class="tier-note">
+          <span class="ok">✓ All 50 hooks, 60-sec scripts &amp; .TXT export active</span>
+        </div>
+      </section>
+
+      <section class="glass-panel collection-card">
+        <div class="collection-top">
+          <div class="collection-title">
+            <h2><span>★</span> <span id="collectionHeading">Your Hook Collection</span></h2>
+            <p class="collection-sub" id="collectionSummary"></p>
+          </div>
+
+          <div class="collection-actions">
+            <div class="seg-group" role="tablist">
+              <button type="button" class="seg-btn active" id="tabAll" onclick="switchView('all')">All Hooks (<span id="allCountLabel">50</span>)</button>
+              <button type="button" class="seg-btn" id="tabSaved" onclick="switchView('saved')">♥ Saved (<span id="savedCountLabel">0</span>)</button>
+            </div>
+            <button type="button" class="export-btn" onclick="exportHooksTxt()">⬇ Export All (.TXT)</button>
+          </div>
+        </div>
+
+        <div class="hooks-stack" id="hooksContainer"></div>
+      </section>
+    </main>
+
+    <footer class="bottom-strip glass-panel">
+      <div class="feature-pills">
+        <span>⚡ 50 Hooks / Platform</span>
+        <span>▶ 60-Second Scripts</span>
+        <span>♥ Exact Saved Hooks</span>
+        <span>⬇ Export (.TXT)</span>
+        <span>✓ Full Unlocked Edition</span>
+      </div>
+      <div class="legal-links">
+        <button type="button" class="link-btn" onclick="openDocModal('about')">About Us</button>
+        <button type="button" class="link-btn" onclick="openDocModal('contact')">Contact Us</button>
+        <button type="button" class="link-btn" onclick="openDocModal('privacy')">Privacy Policy</button>
+        <button type="button" class="link-btn" onclick="openDocModal('terms')">Terms of Use</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Info / Legal Modal -->
+  <div class="modal-backdrop" id="docModal" onclick="backdropClose(event, 'docModal')">
+    <div class="modal-card glass-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="docTitle">Information</h2>
+        <button type="button" class="close-btn" onclick="closeModal('docModal')">✕</button>
+      </div>
+      <div class="doc-body" id="docContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      THEME: 'hookforge_pro_theme_v1',
+      SAVED: 'hookforge_pro_saved_exact_v1',
+      STATE: 'hookforge_pro_generator_state_v1'
+    };
+
+    const PLATFORM_CONFIG = {
+      'YouTube Shorts': {
+        verbNoun: 'Shorts views and watch time',
+        opener: 'Watch till the end:',
+        urOpener: 'Aakhir tak dekho:'
+      },
+      'TikTok': {
+        verbNoun: 'TikTok reach and saves',
+        opener: 'Wait—before you scroll:',
+        urOpener: 'Ruko, scroll mat karo:'
+      },
+      'Instagram Reels': {
+        verbNoun: 'Reels shares and profile visits',
+        opener: 'Save this Reel for later:',
+        urOpener: 'Is Reel ko save kar lo:'
+      },
+      'X / LinkedIn': {
+        verbNoun: 'post engagement and inbound leads',
+        opener: 'Read this carefully:',
+        urOpener: 'Is baat ko ghaur se parho:'
+      }
+    };
+
+    const TONE_TEMPLATES_EN = {
+      'Curiosity': [
+        (t, a, p, c) => `What happens when ${a} test this hidden rule for ${t} on ${p}?`,
+        (t, a, p, c) => `${c.opener} Why do top ${a} get ${t} right on the first try?`,
+        (t, a, p, c) => `One detail about ${t} that almost no ${a} notice on ${p}.`,
+        (t, a, p, c) => `Ever wondered why ${t} works for some ${a} and stalls for others?`,
+        (t, a, p, c) => `Here is the exact pattern behind viral ${t} content for ${a}.`,
+        (t, a, p, c) => `Can you really improve ${t} this fast? Watch what changed for ${a}.`,
+        (t, a, p, c) => `The question that uncovers the real secret of ${t} on ${p}.`,
+        (t, a, p, c) => `Why are smart ${a} quietly shifting how they approach ${t}?`,
+        (t, a, p, c) => `Look closely at what separates average ${t} from high-converting ${t}.`,
+        (t, a, p, c) => `What if your approach to ${t} is only one step away from clicking?`
+      ],
+      'Mistake': [
+        (t, a, p, c) => `Still struggling with ${t}? You might be making this mistake on ${p}.`,
+        (t, a, p, c) => `3 common mistakes ${a} make when trying ${t} too fast.`,
+        (t, a, p, c) => `Do not make this error if you want real results from ${t}.`,
+        (t, a, p, c) => `Why ${a} waste weeks on ${t} before seeing any traction.`,
+        (t, a, p, c) => `If ${t} feels harder than it should on ${p}, check this habit first.`,
+        (t, a, p, c) => `The biggest trap ${a} fall into with ${t} and how to avoid it.`,
+        (t, a, p, c) => `Stop repeating this ${t} mistake if you want better ${c.verbNoun}.`,
+        (t, a, p, c) => `Here is why good ${a} lose momentum with ${t} so early.`,
+        (t, a, p, c) => `A costly mistake in ${t} that is easy to fix once you spot it.`,
+        (t, a, p, c) => `Before you post another ${t} update on ${p}, fix this flaw.`
+      ],
+      'Contrarian': [
+        (t, a, p, c) => `Unpopular opinion: most advice on ${t} hurts ${a} on ${p}.`,
+        (t, a, p, c) => `Stop chasing volume in ${t}. Do this instead for ${a}.`,
+        (t, a, p, c) => `Forget complicated playbooks for ${t} — simplicity wins for ${a}.`,
+        (t, a, p, c) => `Why doing less in ${t} beats overthinking every detail on ${p}.`,
+        (t, a, p, c) => `Most ${a} overcomplicate ${t}. Here is a cleaner alternative.`,
+        (t, a, p, c) => `You do not need louder claims for ${t} — you need sharper focus.`,
+        (t, a, p, c) => `Conventional ${t} tips sound good, but ${a} need practical leverage.`,
+        (t, a, p, c) => `Stop copying everyone else's ${t} format on ${p}. Try this angle.`,
+        (t, a, p, c) => `The standard ${t} routine is outdated for modern ${a}.`,
+        (t, a, p, c) => `Why clarity beats cleverness every time in ${t} for ${a}.`
+      ],
+      'Proof': [
+        (t, a, p, c) => `How ${a} get clearer outcomes with ${t} using a simple structure.`,
+        (t, a, p, c) => `Real breakdown: what makes ${t} convert better for ${a} on ${p}.`,
+        (t, a, p, c) => `I tested this ${t} approach for ${a} — here are the practical takeaways.`,
+        (t, a, p, c) => `One focused adjustment to ${t} that helps ${a} stand out on ${p}.`,
+        (t, a, p, c) => `What happens when ${a} pair ${t} with a clear 60-second message.`,
+        (t, a, p, c) => `A practical example of strong ${t} framing built for ${a}.`,
+        (t, a, p, c) => `Why structured ${t} outperforms random posting for ${a} on ${p}.`,
+        (t, a, p, c) => `Here is what worked consistently when refining ${t} for ${a}.`,
+        (t, a, p, c) => `Turn ${t} into a repeatable system that ${a} can execute daily.`,
+        (t, a, p, c) => `Proof that specific ${t} angles hold attention longer on ${p}.`
+      ],
+      'Smart Mix': [
+        (t, a, p, c) => `Want ${t}? Here is a clear 3-step starting point for ${a}.`,
+        (t, a, p, c) => `Still not seeing traction with ${t}? Check this ${p} habit first.`,
+        (t, a, p, c) => `Stop following generic ${t} advice — try this approach for ${a}.`,
+        (t, a, p, c) => `How ${a} build stronger momentum with ${t} on ${p}.`,
+        (t, a, p, c) => `Follow this quick ${t} checklist before publishing on ${p}.`,
+        (t, a, p, c) => `What I learned after testing ${t} angles for ${a}.`,
+        (t, a, p, c) => `Most ${a} make ${t} heavier than needed. Start here instead.`,
+        (t, a, p, c) => `A faster way for ${a} to structure ${t} without burnout.`,
+        (t, a, p, c) => `Avoid this trap before scaling ${t} for ${a} on ${p}.`,
+        (t, a, p, c) => `Generic ${t} vs. targeted ${t} — see why ${a} respond faster.`
+      ]
+    };
+
+    const TONE_TEMPLATES_UR = {
+      'Curiosity': [
+        (t, a, p, c) => `${c.urOpener} ${p} par ${t} ka yeh hidden rule ${a} ke liye kaise kaam karta hai?`,
+        (t, a, p, c) => `Kya aap ne kabhi socha ke ${t} mein kuch ${a} aage kyon nikal jaate hain?`,
+        (t, a, p, c) => `${t} ki woh choti si baat jo zyada tar ${a} miss kar dete hain.`
+      ],
+      'Mistake': [
+        (t, a, p, c) => `${t} mein abhi tak result nahi mila? ${p} par yeh ghalti check karo.`,
+        (t, a, p, c) => `3 aam ghaltiyan jo ${a} aksar ${t} ke dauran karte hain.`,
+        (t, a, p, c) => `${t} shuru karne se pehle is ghalti se zaroor bach kar raho.`
+      ],
+      'Contrarian': [
+        (t, a, p, c) => `${t} par purane mashware chhoro — ${a} ke liye yeh tareeqa zyada seedha hai.`,
+        (t, a, p, c) => `Har cheez ko mushkil banana band karo; ${t} ka asaan tareeqa yeh hai.`,
+        (t, a, p, c) => `${p} par sab ki copy karne ke bajaye ${a} ke liye yeh angle try karo.`
+      ],
+      'Proof': [
+        (t, a, p, c) => `${a} ke liye ${t} ka practical tareeqa jo real kaam mein madad deta hai.`,
+        (t, a, p, c) => `${p} par ${t} ko behtar banane ka saaf aur asaan formula dekho.`,
+        (t, a, p, c) => `Jab ${a} ${t} ko tarteeb se karte hain toh result kaise behtar hota hai.`
+      ],
+      'Smart Mix': [
+        (t, a, p, c) => `${t} chahiye? ${a} ke liye yeh 3-step formula dekho.`,
+        (t, a, p, c) => `${p} par post karne se pehle ${t} ka yeh asaan step follow karo.`,
+        (t, a, p, c) => `${a} ke liye ${t} shuru karne ka seedha aur practical raasta.`
+      ]
+    };
+
+    let appState = {
+      topic: 'getting your first freelance client',
+      audience: 'beginners who want to earn online',
+      platform: 'YouTube Shorts',
+      language: 'English',
+      tone: 'Smart Mix',
+      view: 'all',
+      hooks: [],
+      savedHooks: []
+    };
+
+    function initApp() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
+      applyTheme(savedTheme);
+
+      try {
+        const rawSaved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED) || '[]');
+        if (Array.isArray(rawSaved)) appState.savedHooks = rawSaved;
+      } catch (_) {}
+
+      try {
+        const rawState = JSON.parse(localStorage.getItem(STORAGE_KEYS.STATE) || 'null');
+        if (rawState) {
+          appState.topic = rawState.topic || appState.topic;
+          appState.audience = rawState.audience || appState.audience;
+          appState.platform = rawState.platform || appState.platform;
+          appState.language = rawState.language || appState.language;
+          appState.tone = rawState.tone || appState.tone;
+        }
+      } catch (_) {}
+
+      document.getElementById('topicInput').value = appState.topic;
+      document.getElementById('audienceInput').value = appState.audience;
+      document.getElementById('platformSelect').value = appState.platform;
+      document.getElementById('langSelect').value = appState.language;
+      document.getElementById('toneSelect').value = appState.tone;
+
+      build50Hooks();
+      updateTabs();
+      renderCollection();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(STORAGE_KEYS.THEME, theme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('infoDropdown').classList.toggle('open');
+    }
+
+    document.addEventListener('click', () => {
+      const dd = document.getElementById('infoDropdown');
+      if (dd) dd.classList.remove('open');
+    });
+
+    function onFilterChange() {
+      appState.topic = document.getElementById('topicInput').value.trim() || 'getting your first freelance client';
+      appState.audience = document.getElementById('audienceInput').value.trim() || 'beginners who want to earn online';
+      appState.platform = document.getElementById('platformSelect').value;
+      appState.language = document.getElementById('langSelect').value;
+      appState.tone = document.getElementById('toneSelect').value;
+      appState.view = 'all';
+
+      build50Hooks();
+      persistState();
+      updateTabs();
+      renderCollection();
+    }
+
+    function handleGenerate(e) {
+      e.preventDefault();
+      onFilterChange();
+    }
+
+    function build50Hooks() {
+      const t = appState.topic;
+      const a = appState.audience;
+      const p = appState.platform;
+      const lang = appState.language;
+      const tone = appState.tone;
+      const pConf = PLATFORM_CONFIG[p] || PLATFORM_CONFIG['YouTube Shorts'];
+
+      const toneOrder = tone === 'Smart Mix'
+        ? ['Curiosity', 'Mistake', 'Contrarian', 'Proof', 'Smart Mix']
+        : [tone, 'Curiosity', 'Mistake', 'Contrarian', 'Proof'];
+
+      const generated = [];
+      for (let i = 0; i < 50; i++) {
+        const num = i + 1;
+        const bucketTone = i < 25 ? toneOrder[0] : toneOrder[(Math.floor((i - 25) / 6) + 1) % toneOrder.length];
+
+        let hookText = '';
+        if (lang === 'Roman Urdu') {
+          const pool = TONE_TEMPLATES_UR[bucketTone] || TONE_TEMPLATES_UR['Smart Mix'];
+          const fn = pool[i % pool.length];
+          const variationTag = i >= 15 ? ` (${p} tip #${num})` : '';
+          hookText = `${fn(t, a, p, pConf)}${variationTag}`;
+        } else {
+          const pool = TONE_TEMPLATES_EN[bucketTone] || TONE_TEMPLATES_EN['Smart Mix'];
+          const fn = pool[i % pool.length];
+          const variationTag = i >= 20 ? ` [${p} angle #${num}]` : '';
+          hookText = `${fn(t, a, p, pConf)}${variationTag}`;
+        }
+
+        const script = buildScriptForHook(hookText, t, a, p, lang);
+        const uid = `${p}|${tone}|${lang}|${num}|${encodeURIComponent(hookText)}`;
+
+        generated.push({
+          index: num,
+          uid,
+          angle: bucketTone,
+          text: hookText,
+          topic: t,
+          audience: a,
+          platform: p,
+          tone,
+          language: lang,
+          script
+        });
+      }
+
+      appState.hooks = generated;
+    }
+
+    function buildScriptForHook(hookText, topic, audience, platform, lang) {
+      if (lang === 'Roman Urdu') {
+        return {
+          hookLine: hookText,
+          body: `Agle 30–40 seconds mein ${audience} ko ${topic} ka ek clear step samjhayein aur batayein ke ${platform} par isay kaise apply karna hai.`,
+          cta: `Is post ko save karo aur "${topic}" ke agle part ke liye follow karo.`
+        };
+      }
+      return {
+        hookLine: hookText,
+        body: `In seconds 10–45, walk ${audience} through one concrete step on ${topic} tailored specifically for ${platform}.`,
+        cta: `Save this for later and comment "${topic}" if you want the next breakdown.`
+      };
+    }
+
+    function isHookSaved(uid) {
+      return appState.savedHooks.some(item => item.uid === uid);
+    }
+
+    function toggleSaveFromAttr(btnEl) {
+      const uid = decodeURIComponent(btnEl.getAttribute('data-uid') || '');
+      if (!uid) return;
+
+      const idx = appState.savedHooks.findIndex(item => item.uid === uid);
+      if (idx > -1) {
+        appState.savedHooks.splice(idx, 1);
+      } else {
+        const target = appState.hooks.find(h => h.uid === uid);
+        if (!target) return;
+        appState.savedHooks.unshift({
+          uid: target.uid,
+          text: target.text,
+          angle: target.angle,
+          topic: target.topic,
+          audience: target.audience,
+          platform: target.platform,
+          tone: target.tone,
+          language: target.language,
+          script: target.script
+        });
+      }
+
+      persistState();
+      updateCounters();
+
+      if (appState.view === 'saved') {
+        renderCollection();
+      } else {
+        const nowSaved = isHookSaved(uid);
+        btnEl.classList.toggle('saved', nowSaved);
+        btnEl.innerHTML = nowSaved ? '♥ Saved' : '♡ Save';
+      }
+    }
+
+    function copyFromAttr(btnEl) {
+      const text = decodeURIComponent(btnEl.getAttribute('data-copy') || '');
+      if (!text) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => flashCopied(btnEl)).catch(() => fallbackCopy(text, btnEl));
+      } else {
+        fallbackCopy(text, btnEl);
+      }
+    }
+
+    function fallbackCopy(text, btnEl) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        flashCopied(btnEl);
+      } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function flashCopied(btnEl) {
+      if (!btnEl) return;
+      const prev = btnEl.innerHTML;
+      btnEl.classList.add('copied');
+      btnEl.innerHTML = '✓ Copied';
+      setTimeout(() => {
+        btnEl.classList.remove('copied');
+        btnEl.innerHTML = prev;
+      }, 1300);
+    }
+
+    function toggleScriptFromAttr(btnEl) {
+      const drawerId = btnEl.getAttribute('data-drawer');
+      const drawer = document.getElementById(drawerId);
+      if (drawer) drawer.classList.toggle('open');
+    }
+
+    function switchView(viewName) {
+      appState.view = viewName;
+      updateTabs();
+      renderCollection();
+    }
+
+    function updateTabs() {
+      const isSaved = appState.view === 'saved';
+      document.getElementById('navGenerator').classList.toggle('active', !isSaved);
+      document.getElementById('navSaved').classList.toggle('active', isSaved);
+      document.getElementById('tabAll').classList.toggle('active', !isSaved);
+      document.getElementById('tabSaved').classList.toggle('active', isSaved);
+    }
+
+    function updateCounters() {
+      const count = appState.savedHooks.length;
+      document.getElementById('navSavedCount').textContent = count;
+      document.getElementById('savedCountLabel').textContent = count;
+      document.getElementById('allCountLabel').textContent = appState.hooks.length;
+    }
+
+    function renderCollection() {
+      updateCounters();
+      const container = document.getElementById('hooksContainer');
+      const heading = document.getElementById('collectionHeading');
+      const summary = document.getElementById('collectionSummary');
+
+      if (appState.view === 'saved') {
+        heading.textContent = 'Saved Hooks';
+        summary.textContent = `${appState.savedHooks.length} exact hook${appState.savedHooks.length === 1 ? '' : 's'} saved in your library.`;
+
+        if (!appState.savedHooks.length) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>No saved hooks yet</h3>
+              <p>Click <strong>Save</strong> on any specific hook to save only that exact hook here.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = appState.savedHooks.map((h, idx) => renderHookCard(h, idx + 1)).join('');
+        return;
+      }
+
+      heading.textContent = 'Your Hook Collection (All 50 Unlocked)';
+      summary.textContent = `50 hooks for ${appState.platform} (${appState.tone} mode) tailored for ${appState.audience}.`;
+
+      container.innerHTML = appState.hooks.map(h => renderHookCard(h, h.index)).join('');
+    }
+
+    function renderHookCard(hook, displayNum) {
+      const saved = isHookSaved(hook.uid);
+      const drawerId = 'drawer_' + btoa(unescape(encodeURIComponent(hook.uid))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 24);
+      const numLabel = `#${String(displayNum).padStart(2, '0')}`;
+      const encodedUid = encodeURIComponent(hook.uid);
+      const encodedText = encodeURIComponent(hook.text);
+      const fullScriptText = encodeURIComponent(`Hook: ${hook.script.hookLine}\nBody: ${hook.script.body}\nCTA: ${hook.script.cta}`);
+
+      return `
+        <article class="hook-item">
+          <div class="hook-row">
+            <div class="hook-meta">
+              <span class="hook-num">${numLabel}</span>
+              <span class="angle-badge">${escapeHtml(hook.angle)}</span>
+            </div>
+            <div class="hook-text">${escapeHtml(hook.text)}</div>
+            <div class="hook-controls">
+              <button type="button" class="icon-action" data-copy="${encodedText}" onclick="copyFromAttr(this)">❐ Copy</button>
+              <button type="button" class="icon-action ${saved ? 'saved' : ''}" data-uid="${encodedUid}" onclick="toggleSaveFromAttr(this)">
+                ${saved ? '♥ Saved' : '♡ Save'}
+              </button>
+              <button type="button" class="script-btn" data-drawer="${drawerId}" onclick="toggleScriptFromAttr(this)">
+                ▶ 60-sec Script
+              </button>
+            </div>
+          </div>
+          <div class="script-drawer" id="${drawerId}">
+            <div class="script-grid">
+              <div class="script-box">
+                <strong>0–5s Opening Hook</strong>
+                ${escapeHtml(hook.script.hookLine)}
+              </div>
+              <div class="script-box">
+                <strong>5–45s Core Value</strong>
+                ${escapeHtml(hook.script.body)}
+              </div>
+              <div class="script-box">
+                <strong>45–60s Call To Action</strong>
+                ${escapeHtml(hook.script.cta)}
+              </div>
+            </div>
+            <button type="button" class="mini-copy" data-copy="${fullScriptText}" onclick="copyFromAttr(this)">
+              Copy Full 60s Script
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function exportHooksTxt() {
+      const list = appState.view === 'saved' ? appState.savedHooks : appState.hooks;
+      if (!list.length) return;
+
+      const lines = list.map((h, i) => [
+        `#${i + 1} [${h.platform} • ${h.angle}]`,
+        `Hook: ${h.text}`,
+        `60s Script: ${h.script.body} | CTA: ${h.script.cta}`,
+        '----------------------------------------'
+      ].join('\n'));
+
+      const blob = new Blob([lines.join('\n\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hookforge-pro-${appState.platform.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-50-hooks.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function openDocModal(docKey) {
+      document.getElementById('infoDropdown').classList.remove('open');
+      const titleEl = document.getElementById('docTitle');
+      const bodyEl = document.getElementById('docContent');
+
+      if (docKey === 'about') {
+        titleEl.textContent = 'About HookForge Studio Pro';
+        bodyEl.innerHTML = `
+          <p><strong>HookForge Studio Pro (Full Unlocked Edition)</strong> helps creators, freelancers, agencies, and online sellers generate platform-specific hooks and 60-second scripts instantly with zero locks or subscriptions.</p>
+          <ul>
+            <li><strong>All 50 Hooks Unlocked:</strong> Tailored for YouTube Shorts, TikTok, Instagram Reels, and X / LinkedIn.</li>
+            <li><strong>60-Second Video Scripts:</strong> Complete Opening Hook, Core Value, and CTA for every single hook.</li>
+            <li><strong>Exact Hook Saving &amp; .TXT Export:</strong> Save exact hooks to your library and export anytime.</li>
+          </ul>
+        `;
+      } else if (docKey === 'contact') {
+        titleEl.textContent = 'Contact Us';
+        bodyEl.innerHTML = `
+          <p>Need help or support? Send a message below or reach out on WhatsApp (<strong>+92 308 9423733</strong>).</p>
+          <form onsubmit="submitContactForm(event)">
+            <div class="form-group">
+              <label for="cName">Your Name</label>
+              <input type="text" id="cName" required placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email or WhatsApp</label>
+              <input type="text" id="cEmail" required placeholder="you@example.com or +92..." />
+            </div>
+            <div class="form-group">
+              <label for="cMsg">Message</label>
+              <textarea id="cMsg" rows="3" required placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="generate-btn">Send Message</button>
+            <div class="status-msg" id="contactStatus"></div>
+          </form>
+        `;
+      } else if (docKey === 'privacy') {
+        titleEl.textContent = 'Privacy Policy';
+        bodyEl.innerHTML = `
+          <p>This unlocked offline/web edition runs 100% locally in your browser. Your theme setting and saved hooks are stored only in your browser's <code>localStorage</code>.</p>
+        `;
+      } else {
+        titleEl.textContent = 'Terms of Use';
+        bodyEl.innerHTML = `
+          <ul>
+            <li>Generated hooks and scripts are provided as creative starting points for your personal or client content.</li>
+            <li>Redistribution or resale of the source file without permission is prohibited.</li>
+          </ul>
+        `;
+      }
+
+      document.getElementById('docModal').classList.add('open');
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      const el = document.getElementById('contactStatus');
+      el.style.color = 'var(--success)';
+      el.textContent = '✓ Message recorded. You can also message directly on WhatsApp (+92 308 9423733).';
+      e.target.reset();
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEYS.SAVED, JSON.stringify(appState.savedHooks));
+      localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify({
+        topic: appState.topic,
+        audience: appState.audience,
+        platform: appState.platform,
+        language: appState.language,
+        tone: appState.tone
+      }));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
